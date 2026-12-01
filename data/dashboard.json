@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-11-30T16:00:33.957505+00:00",
+  "collected_at": "2026-12-01T16:00:10.217685+00:00",
   "sources": {
     "github": {
       "source": "github",
@@ -42,23 +42,23 @@
         ],
         "recent_active": [
           {
-            "name": "football-copy-check",
-            "pushed_at": "2026-11-30",
+            "name": "bluebot",
+            "pushed_at": "2026-12-01",
             "private": true
           },
           {
             "name": "fork-radar",
-            "pushed_at": "2026-11-30",
+            "pushed_at": "2026-12-01",
             "private": false
           },
           {
-            "name": "bluebot",
-            "pushed_at": "2026-11-30",
+            "name": "football-copy-check",
+            "pushed_at": "2026-12-01",
             "private": true
           },
           {
             "name": "data-dashboard",
-            "pushed_at": "2026-11-29",
+            "pushed_at": "2026-11-30",
             "private": false
           },
           {
@@ -69,15 +69,15 @@
         ]
       },
       "commits": {
-        "total": 6016,
-        "d1": 5,
-        "d7": 237,
-        "d30": 2153,
-        "d365": 6016
+        "total": 6085,
+        "d1": 68,
+        "d7": 200,
+        "d30": 2187,
+        "d365": 6085
       },
       "open_pr": 5,
       "open_issue": 18,
-      "collected_at": "2026-11-30T16:00:33.957532+00:00"
+      "collected_at": "2026-12-01T16:00:10.217715+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -86,24 +86,24 @@
       },
       "overview": {
         "books_all": 1468,
-        "books_30d": 546,
-        "docs_all": 887755,
-        "docs_30d": 235393,
+        "books_30d": 480,
+        "docs_all": 887756,
+        "docs_30d": 227251,
         "notes_all": 10675,
-        "words_all": 22617833330,
-        "words_30d": 370504259,
-        "days_since_join": 1805
+        "words_all": 22617833340,
+        "words_30d": 358044887,
+        "days_since_join": 1806
       },
       "editing": {
-        "edit_times_all": 1047987,
-        "edit_times_30d": 321446,
-        "edit_days_all": 1414,
+        "edit_times_all": 1047997,
+        "edit_times_30d": 313281,
+        "edit_days_all": 1415,
         "edit_days_30d": 28
       },
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-11-30T16:00:55.122354+00:00"
+      "collected_at": "2026-12-01T16:00:36.176952+00:00"
     }
   }
 }
