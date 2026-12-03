@@ -1,9 +1,83 @@
 {
-  "collected_at": "2026-12-02T16:00:04.901073+00:00",
+  "collected_at": "2026-12-03T16:00:09.465701+00:00",
   "sources": {
     "github": {
       "source": "github",
-      "error": "GET /search/issues -> HTTP 403: b'{\\n  \"documentation_url\": \"https://docs.github.com/free-pro-team@latest/rest/overview/rate-limits-for-the-rest-api#about-secondary-rate-limits\",\\n  \"message\": \"You have exceeded a secondary rate limit. '"
+      "user": {
+        "login": "yehuoshun",
+        "name": "yehuoshun",
+        "public_repos": 71,
+        "private_repos": 4,
+        "followers": 3
+      },
+      "repos": {
+        "total": 75,
+        "stars_total": 33,
+        "top_starred": [
+          {
+            "name": "yuque-ai-mcp",
+            "stars": 10,
+            "private": false
+          },
+          {
+            "name": "czn-auto",
+            "stars": 6,
+            "private": false
+          },
+          {
+            "name": "yuque-migration-skill",
+            "stars": 4,
+            "private": false
+          },
+          {
+            "name": "slay-the-spire-2-mod-skill",
+            "stars": 3,
+            "private": false
+          },
+          {
+            "name": "yehuoshun-notify",
+            "stars": 2,
+            "private": false
+          }
+        ],
+        "recent_active": [
+          {
+            "name": "football-copy-check",
+            "pushed_at": "2026-12-03",
+            "private": true
+          },
+          {
+            "name": "fork-radar",
+            "pushed_at": "2026-12-02",
+            "private": false
+          },
+          {
+            "name": "data-dashboard",
+            "pushed_at": "2026-12-02",
+            "private": false
+          },
+          {
+            "name": "cabbird-private",
+            "pushed_at": "2026-12-02",
+            "private": true
+          },
+          {
+            "name": "bluebot",
+            "pushed_at": "2026-12-01",
+            "private": true
+          }
+        ]
+      },
+      "commits": {
+        "total": 6385,
+        "d1": 85,
+        "d7": 448,
+        "d30": 2463,
+        "d365": 6385
+      },
+      "open_pr": 5,
+      "open_issue": 18,
+      "collected_at": "2026-12-03T16:00:09.465726+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -12,24 +86,24 @@
       },
       "overview": {
         "books_all": 1468,
-        "books_30d": 429,
-        "docs_all": 887759,
-        "docs_30d": 224551,
+        "books_30d": 391,
+        "docs_all": 887762,
+        "docs_30d": 210923,
         "notes_all": 10675,
-        "words_all": 22617834146,
-        "words_30d": 353837414,
-        "days_since_join": 1807
+        "words_all": 22617838655,
+        "words_30d": 330526205,
+        "days_since_join": 1808
       },
       "editing": {
-        "edit_times_all": 1048017,
-        "edit_times_30d": 310558,
-        "edit_days_all": 1416,
+        "edit_times_all": 1048085,
+        "edit_times_30d": 296666,
+        "edit_days_all": 1417,
         "edit_days_30d": 28
       },
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-12-02T16:00:26.694139+00:00"
+      "collected_at": "2026-12-03T16:00:32.010206+00:00"
     }
   }
 }
