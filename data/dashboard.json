@@ -1,17 +1,17 @@
 {
-  "collected_at": "2026-12-03T16:00:09.465701+00:00",
+  "collected_at": "2026-12-04T16:00:27.543128+00:00",
   "sources": {
     "github": {
       "source": "github",
       "user": {
         "login": "yehuoshun",
         "name": "yehuoshun",
-        "public_repos": 71,
-        "private_repos": 4,
+        "public_repos": 72,
+        "private_repos": 5,
         "followers": 3
       },
       "repos": {
-        "total": 75,
+        "total": 77,
         "stars_total": 33,
         "top_starred": [
           {
@@ -43,41 +43,41 @@
         "recent_active": [
           {
             "name": "football-copy-check",
-            "pushed_at": "2026-12-03",
+            "pushed_at": "2026-12-04",
             "private": true
+          },
+          {
+            "name": "video-copy-pipeline",
+            "pushed_at": "2026-12-04",
+            "private": false
           },
           {
             "name": "fork-radar",
-            "pushed_at": "2026-12-02",
+            "pushed_at": "2026-12-04",
             "private": false
           },
           {
-            "name": "data-dashboard",
-            "pushed_at": "2026-12-02",
+            "name": "board-ops",
+            "pushed_at": "2026-12-04",
+            "private": true
+          },
+          {
+            "name": "game-mod-index",
+            "pushed_at": "2026-12-03",
             "private": false
-          },
-          {
-            "name": "cabbird-private",
-            "pushed_at": "2026-12-02",
-            "private": true
-          },
-          {
-            "name": "bluebot",
-            "pushed_at": "2026-12-01",
-            "private": true
           }
         ]
       },
       "commits": {
-        "total": 6385,
-        "d1": 85,
-        "d7": 448,
-        "d30": 2463,
-        "d365": 6385
+        "total": 6496,
+        "d1": 107,
+        "d7": 555,
+        "d30": 2571,
+        "d365": 6496
       },
-      "open_pr": 5,
+      "open_pr": 4,
       "open_issue": 18,
-      "collected_at": "2026-12-03T16:00:09.465726+00:00"
+      "collected_at": "2026-12-04T16:00:27.543150+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -86,24 +86,24 @@
       },
       "overview": {
         "books_all": 1468,
-        "books_30d": 391,
-        "docs_all": 887762,
-        "docs_30d": 210923,
+        "books_30d": 388,
+        "docs_all": 887763,
+        "docs_30d": 203690,
         "notes_all": 10675,
-        "words_all": 22617838655,
-        "words_30d": 330526205,
-        "days_since_join": 1808
+        "words_all": 22617838773,
+        "words_30d": 318056395,
+        "days_since_join": 1809
       },
       "editing": {
-        "edit_times_all": 1048085,
-        "edit_times_30d": 296666,
-        "edit_days_all": 1417,
+        "edit_times_all": 1048094,
+        "edit_times_30d": 289347,
+        "edit_days_all": 1418,
         "edit_days_30d": 28
       },
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-12-03T16:00:32.010206+00:00"
+      "collected_at": "2026-12-04T16:00:47.860416+00:00"
     }
   }
 }
