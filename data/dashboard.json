@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-05T16:00:16.647867+00:00",
+  "collected_at": "2026-12-06T16:00:06.087718+00:00",
   "sources": {
     "github": {
       "source": "github",
@@ -43,41 +43,41 @@
         "recent_active": [
           {
             "name": "video-copy-pipeline",
-            "pushed_at": "2026-12-05",
+            "pushed_at": "2026-12-06",
             "private": true
+          },
+          {
+            "name": "fork-radar",
+            "pushed_at": "2026-12-06",
+            "private": false
+          },
+          {
+            "name": "STS2-ShunMod",
+            "pushed_at": "2026-12-06",
+            "private": false
+          },
+          {
+            "name": "data-dashboard",
+            "pushed_at": "2026-12-05",
+            "private": false
           },
           {
             "name": "football-copy-check",
             "pushed_at": "2026-12-05",
             "private": true
-          },
-          {
-            "name": "fork-radar",
-            "pushed_at": "2026-12-05",
-            "private": false
-          },
-          {
-            "name": "data-dashboard",
-            "pushed_at": "2026-12-04",
-            "private": false
-          },
-          {
-            "name": "board-ops",
-            "pushed_at": "2026-12-04",
-            "private": true
           }
         ]
       },
       "commits": {
-        "total": 6531,
-        "d1": 34,
-        "d7": 563,
-        "d30": 2573,
-        "d365": 6531
+        "total": 6592,
+        "d1": 56,
+        "d7": 572,
+        "d30": 2626,
+        "d365": 6592
       },
       "open_pr": 4,
       "open_issue": 18,
-      "collected_at": "2026-12-05T16:00:16.647890+00:00"
+      "collected_at": "2026-12-06T16:00:06.087744+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -86,24 +86,24 @@
       },
       "overview": {
         "books_all": 1468,
-        "books_30d": 387,
-        "docs_all": 887766,
-        "docs_30d": 199812,
+        "books_30d": 385,
+        "docs_all": 887802,
+        "docs_30d": 199071,
         "notes_all": 10675,
-        "words_all": 22617840302,
-        "words_30d": 314905291,
-        "days_since_join": 1810
+        "words_all": 22618022593,
+        "words_30d": 314390568,
+        "days_since_join": 1811
       },
       "editing": {
-        "edit_times_all": 1048137,
-        "edit_times_30d": 285385,
-        "edit_days_all": 1419,
+        "edit_times_all": 1048173,
+        "edit_times_30d": 284640,
+        "edit_days_all": 1420,
         "edit_days_30d": 28
       },
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-12-05T16:00:32.107992+00:00"
+      "collected_at": "2026-12-06T16:00:22.138863+00:00"
     }
   }
 }
