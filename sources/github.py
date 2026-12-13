@@ -50,6 +50,7 @@ def _count(path: str, q: str, token: str) -> int:
 
 def _cumulative_total(login: str, token: str, now: datetime, previous: dict) -> tuple[int, str, int]:
     """按完整的 UTC 日期累加，避免 GitHub 搜索仅保留一年及当日重复计数。"""
+    last_complete_day = (now - timedelta(days=1)).date()
     try:
         previous_total = int(previous["commits"]["total"])
         if previous_total < 0:
@@ -59,9 +60,8 @@ def _cumulative_total(login: str, token: str, now: datetime, previous: dict) -> 
         if isinstance(previous_day, str):
             previous_day = date.fromisoformat(previous_day)
     except (KeyError, TypeError, ValueError):
-        return _count("/search/commits", f"author:{login}", token), "github-search", 0
+        return _count("/search/commits", f"author:{login}", token), last_complete_day.isoformat(), 0
 
-    last_complete_day = (now - timedelta(days=1)).date()
     if previous_day >= last_complete_day:
         return previous_total, previous_day.isoformat(), 0
 

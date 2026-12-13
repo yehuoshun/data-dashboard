@@ -12,7 +12,7 @@ class CumulativeTotalTest(unittest.TestCase):
     @patch("sources.github._count", return_value=6708)
     def test_initializes_from_legacy_native_total(self, count):
         total, through, added = github._cumulative_total("yehuoshun", "token", self.now, {})
-        self.assertEqual((total, through, added), (6708, "github-search", 0))
+        self.assertEqual((total, through, added), (6708, "2026-12-12", 0))
         count.assert_called_once_with("/search/commits", "author:yehuoshun", "token")
 
     @patch("sources.github._count", side_effect=[10, 11, 12])

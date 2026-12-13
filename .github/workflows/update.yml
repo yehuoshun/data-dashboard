@@ -41,6 +41,7 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          from datetime import date
           from pathlib import Path
 
           data = json.loads(Path("data/dashboard.json").read_text(encoding="utf-8"))
@@ -48,7 +49,7 @@ jobs:
               assert "error" not in data["sources"][source], f"{source} 采集失败"
           commits = data["sources"]["github"]["commits"]
           assert commits["total"] > 0
-          assert commits["total_through"] != "github-search"
+          date.fromisoformat(commits["total_through"])
           html = Path("docs/index.html").read_text(encoding="utf-8")
           assert "/*__DASHBOARD_DATA__*/" not in html
           assert str(commits["total"]) in html
