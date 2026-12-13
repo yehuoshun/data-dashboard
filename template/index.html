@@ -98,12 +98,12 @@ if(!window.echarts){
 const DATA = /*__DASHBOARD_DATA__*/;
 
 const $ = id => document.getElementById(id);
-const num = n => (Number(n)||0).toLocaleString('en-US');
+const num = n => String(Number(n)||0);
 const big = n => {
   n = Number(n)||0;
   if(n >= 1e8) return (n/1e8).toFixed(2).replace(/\.?0+$/,'') + ' 亿';
   if(n >= 1e4) return (n/1e4).toFixed(1).replace(/\.0$/,'') + ' 万';
-  return n.toLocaleString('en-US');
+  return String(n);
 };
 const src = (DATA && DATA.sources) || {};
 
