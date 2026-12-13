@@ -33,12 +33,24 @@ python3 collect.py --render-only   # 只渲染
 - `data/dashboard.json` — 中间数据
 - `docs/index.html` — 单页看板（GitHub Pages 源）
 
+## 自动更新
+
+`.github/workflows/update.yml` 每天北京时间 00:00 运行，也支持在 Actions 页面手动触发。流程会依次执行回归测试、双源采集、完整性校验、提交并推送 `main`。
+
+需要在仓库 **Settings → Secrets and variables → Actions** 配置：
+
+- `DASHBOARD_GITHUB_TOKEN`：可读取本人仓库与 commit search 的 GitHub PAT。
+- `YUQUE_COOKIE`：语雀登录 Cookie。
+- `YUQUE_CTOKEN`：Cookie 中的 `yuque_ctoken` 值。
+
+GitHub 的「累计提交」不再直接采用原生搜索总数（搜索结果只覆盖近一年）。首次以旧看板快照为基线，之后逐个补算尚未入账的**完整 UTC 日期**并加算；`total_through` 记录已入账截止日。当天数据次日才入账，同一天重复运行不会重复计数，停跑数日会自动补齐。近 1/7/30/365 天趋势仍采用原生滚动窗口统计。
+
 ## 依赖
 
 - Python 3.10+（只用标准库）
 - 环境变量（见 `~/.openclaw/secrets/credentials.env`）：
   - `GITHUB_PAT_CLASSIC` 或 `GITHUB_PAT_FINEGRAINED`
-- `mcporter` CLI（语雀源走 `yuque-mcp`，需本地 MCP server 在线）
+- `mcporter` CLI（本地语雀源走 `yuque-mcp`，需本地 MCP server 在线；CI 设置 `YUQUE_COOKIE` / `YUQUE_CTOKEN` 后直接调用 Web API）
 
 ## 扩展新源
 

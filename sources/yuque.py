@@ -6,9 +6,12 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import shutil
 import subprocess
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 
 
@@ -43,8 +46,39 @@ def _metric(node, key: str) -> dict:
     return node.get(key) or {}
 
 
+def _call_web_api() -> dict:
+    """CI 直接读 Web API；本地未设置 Cookie 时仍走原有 mcporter。"""
+    req = urllib.request.Request("https://www.yuque.com/api/mine/editor_center")
+    req.add_header("Accept", "application/json")
+    req.add_header("Cookie", os.environ["YUQUE_COOKIE"])
+    req.add_header("x-csrf-token", os.environ["YUQUE_CTOKEN"])
+    req.add_header("Referer", "https://www.yuque.com/dashboard/books")
+    req.add_header("User-Agent", "data-dashboard")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            d = json.load(resp).get("data") or {}
+    except urllib.error.HTTPError as e:
+        raise YuqueError(f"语雀 Web API -> HTTP {e.code}") from e
+    if not d:
+        raise YuqueError("语雀 Web API 未返回编辑中心数据")
+    return {
+        "overview": {
+            "books": {"all": d.get("books_count", 0), "last_30d": d.get("books_count_30", 0)},
+            "docs": {"all": d.get("docs_count", 0), "last_30d": d.get("docs_count_30", 0)},
+            "notes": {"all": d.get("notes_count", 0)},
+            "words": {"all": d.get("word_count", 0), "last_30d": d.get("word_count_30", 0)},
+            "days_since_join": d.get("days", 0),
+        },
+        "editing": {
+            "edit_times": {"all": d.get("edit_times_all", 0), "last_30d": d.get("edit_times_30", 0)},
+            "edit_days": {"all": d.get("edit_days_all", 0), "last_30d": d.get("edit_days_30", 0)},
+        },
+        "engagement": {"liked": {"all": d.get("liked_count_all", 0)}},
+    }
+
+
 def collect() -> dict:
-    ec = _call("yuque_get_editor_center")
+    ec = _call_web_api() if os.environ.get("YUQUE_COOKIE") and os.environ.get("YUQUE_CTOKEN") else _call("yuque_get_editor_center")
     ov = ec.get("overview") or {}
     ed = ec.get("editing") or {}
     en = ec.get("engagement") or {}

@@ -11,7 +11,7 @@ import os
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 API = "https://api.github.com"
 _TOKEN_KEYS = ("GITHUB_PAT_CLASSIC", "GITHUB_PAT_FINEGRAINED", "GITHUB_TOKEN")
@@ -48,12 +48,38 @@ def _count(path: str, q: str, token: str) -> int:
     return int(_get(path, token, {"q": q, "per_page": 1}).get("total_count", 0))
 
 
-def collect() -> dict:
+def _cumulative_total(login: str, token: str, now: datetime, previous: dict) -> tuple[int, str, int]:
+    """按完整的 UTC 日期累加，避免 GitHub 搜索仅保留一年及当日重复计数。"""
+    try:
+        previous_total = int(previous["commits"]["total"])
+        if previous_total < 0:
+            raise ValueError("negative total")
+        previous_at = datetime.fromisoformat(previous["collected_at"].replace("Z", "+00:00"))
+        previous_day = previous.get("commits", {}).get("total_through") or previous_at.astimezone(timezone.utc).date()
+        if isinstance(previous_day, str):
+            previous_day = date.fromisoformat(previous_day)
+    except (KeyError, TypeError, ValueError):
+        return _count("/search/commits", f"author:{login}", token), "github-search", 0
+
+    last_complete_day = (now - timedelta(days=1)).date()
+    if previous_day >= last_complete_day:
+        return previous_total, previous_day.isoformat(), 0
+
+    added = 0
+    day = previous_day + timedelta(days=1)
+    while day <= last_complete_day:
+        added += _count("/search/commits", f"author:{login} author-date:{day.isoformat()}", token)
+        day += timedelta(days=1)
+    return previous_total + added, last_complete_day.isoformat(), added
+
+
+def collect(previous: dict | None = None) -> dict:
     token = _token()
     now = datetime.now(timezone.utc)
 
     user = _get("/user", token)
     login = user["login"]
+    total, total_through, total_added = _cumulative_total(login, token, now, previous or {})
 
     # 老板 repo < 100，单页足够；超 100 需加分页
     repos = _get(
@@ -94,7 +120,9 @@ def collect() -> dict:
             ],
         },
         "commits": {
-            "total": _count("/search/commits", f"author:{login}", token),
+            "total": total,
+            "total_through": total_through,
+            "total_added": total_added,
             "d1": commit_count(1),
             "d7": commit_count(7),
             "d30": commit_count(30),

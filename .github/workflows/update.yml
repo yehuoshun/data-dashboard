@@ -1,0 +1,67 @@
+name: 更新数据看板
+
+on:
+  schedule:
+    # 每天 00:00（Asia/Shanghai）= 前一天 16:00 UTC。
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 运行回归测试
+        run: python -m unittest discover -s tests -v
+
+      - name: 采集并渲染最新数据
+        env:
+          GITHUB_TOKEN: ${{ secrets.DASHBOARD_GITHUB_TOKEN }}
+          YUQUE_COOKIE: ${{ secrets.YUQUE_COOKIE }}
+          YUQUE_CTOKEN: ${{ secrets.YUQUE_CTOKEN }}
+        run: python collect.py
+
+      - name: 校验数据完整性
+        env:
+          GITHUB_TOKEN: ${{ secrets.DASHBOARD_GITHUB_TOKEN }}
+          YUQUE_COOKIE: ${{ secrets.YUQUE_COOKIE }}
+          YUQUE_CTOKEN: ${{ secrets.YUQUE_CTOKEN }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("data/dashboard.json").read_text(encoding="utf-8"))
+          for source in ("github", "yuque"):
+              assert "error" not in data["sources"][source], f"{source} 采集失败"
+          commits = data["sources"]["github"]["commits"]
+          assert commits["total"] > 0
+          assert commits["total_through"] != "github-search"
+          html = Path("docs/index.html").read_text(encoding="utf-8")
+          assert "/*__DASHBOARD_DATA__*/" not in html
+          assert str(commits["total"]) in html
+          PY
+
+      - name: 提交并推送新数据
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dashboard.json docs/index.html
+          if git diff --cached --quiet; then
+            echo "数据无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore: 数据自动更新 $(date '+%Y-%m-%d %H:%M')"
+          git push origin main
