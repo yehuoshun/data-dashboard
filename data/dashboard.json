@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-13T09:26:15.230178+00:00",
+  "collected_at": "2026-12-13T09:35:58.967219+00:00",
   "sources": {
     "github": {
       "source": "github",
@@ -42,6 +42,11 @@
         ],
         "recent_active": [
           {
+            "name": "data-dashboard",
+            "pushed_at": "2026-12-13",
+            "private": false
+          },
+          {
             "name": "video-copy-pipeline",
             "pushed_at": "2026-12-13",
             "private": true
@@ -60,26 +65,21 @@
             "name": "yuque-ai-mcp",
             "pushed_at": "2026-12-12",
             "private": false
-          },
-          {
-            "name": "duet-night-abyss-local-server",
-            "pushed_at": "2026-12-12",
-            "private": true
           }
         ]
       },
       "commits": {
         "total": 6922,
         "total_through": "2026-12-12",
-        "total_added": 214,
-        "d1": 44,
-        "d7": 356,
-        "d30": 2313,
-        "d365": 6977
+        "total_added": 0,
+        "d1": 47,
+        "d7": 359,
+        "d30": 2316,
+        "d365": 6980
       },
       "open_pr": 4,
       "open_issue": 18,
-      "collected_at": "2026-12-13T09:26:15.231173+00:00"
+      "collected_at": "2026-12-13T09:35:58.967234+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -105,7 +105,7 @@
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-12-13T09:26:29.402073+00:00"
+      "collected_at": "2026-12-13T09:36:10.120100+00:00"
     }
   }
 }
