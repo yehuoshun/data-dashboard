@@ -99,11 +99,12 @@ const DATA = {"collected_at": "2026-12-14T03:40:46.482046+00:00", "sources": {"g
 
 const $ = id => document.getElementById(id);
 const num = n => String(Number(n)||0);
-const wan = n => {
+const cnNum = n => {
   n = Number(n)||0;
-  const w = Math.floor(n/10000), r = n%10000;
-  if(!w) return String(n);
-  return r ? `${w}万${r}` : `${w}万`;
+  const yi = Math.floor(n/1e8), wan = Math.floor((n%1e8)/1e4), rest = n%1e4;
+  if(yi) return `${yi}亿` + (wan ? `${wan}万` : '') + (rest || '');
+  if(wan) return `${wan}万` + (rest || '');
+  return String(n);
 };
 const big = n => {
   n = Number(n)||0;
@@ -194,8 +195,8 @@ if(yq && yq.error){
   const ov = yq.overview, ed = yq.editing;
   const kpis = [
     {label:'知识库', value:num(ov.books_all), sub:`近 30 天新增 ${num(ov.books_30d)}`},
-    {label:'文档', value:num(ov.docs_all), sub:[wan(ov.docs_all), `近 30 天 ${num(ov.docs_30d)}`]},
-    {label:'累计字数', value:num(ov.words_all), sub:`近 30 天 ${num(ov.words_30d)}`},
+    {label:'文档', value:num(ov.docs_all), sub:[cnNum(ov.docs_all), `近 30 天 ${num(ov.docs_30d)}`]},
+    {label:'累计字数', value:num(ov.words_all), sub:[cnNum(ov.words_all), `近 30 天 ${num(ov.words_30d)}`]},
     {label:'小记', value:num(ov.notes_all), sub:`加入 ${num(ov.days_since_join)} 天`},
   ];
   const panels = [
