@@ -118,7 +118,8 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;',
 function kpiCard(c){
   if(c.err) return `<div class="kpi err"><div class="label">${esc(c.label)}</div><div class="value">采集失败</div><div class="sub">${esc(c.err)}</div></div>`;
   const long = String(c.value).replace(/[^0-9]/g,'').length > 9 ? ' long' : '';
-  return `<div class="kpi${long}"><div class="label">${esc(c.label)}</div><div class="value">${c.value}</div><div class="sub">${esc(c.sub||'')}</div></div>`;
+  const subs = Array.isArray(c.sub) ? c.sub : (c.sub ? [c.sub] : []);
+  return `<div class="kpi${long}"><div class="label">${esc(c.label)}</div><div class="value">${c.value}</div><div class="sub">${subs.map(s=>`<div>${esc(s)}</div>`).join('')}</div></div>`;
 }
 
 function sourceBlock(id, name, sub, kpis, panels, collectedAt){
@@ -164,7 +165,7 @@ if(gh && gh.error){
   const b = (gh.contributions||{}).breakdown || {};
   const kpis = [
     {label:'仓库', value:num(gh.repos.total), sub:`公开 ${gh.user.public_repos} · 私有 ${gh.user.private_repos}`},
-    {label:'累计贡献', value:num(gh.contributions.total), sub:`近一年 ${num(gh.contributions.d365)} · 提交 ${num(b.commits)} · issue ${num(b.issues)} · PR ${num(b.pulls)}`},
+    {label:'累计贡献', value:num(gh.contributions.total), sub:[`近一年 ${num(gh.contributions.d365)}`,`提交 ${num(b.commits)} · issue ${num(b.issues)} · PR ${num(b.pulls)}`]},
     {label:'近 7 天贡献', value:num(gh.contributions.d7), sub:`近 30 天 ${num(gh.contributions.d30)}`},
     {label:'待办', value:num((gh.open_pr||0)+(gh.open_issue||0)), sub:`PR ${num(gh.open_pr)} · Issue ${num(gh.open_issue)}`},
     {label:'总 Star', value:num(gh.repos.stars_total), sub:`关注者 ${num(gh.user.followers)}`},
