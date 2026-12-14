@@ -194,7 +194,7 @@ if(yq && yq.error){
   const ov = yq.overview, ed = yq.editing;
   const kpis = [
     {label:'知识库', value:num(ov.books_all), sub:`近 30 天新增 ${num(ov.books_30d)}`},
-    {label:'文档', value:num(ov.docs_all), sub:[`近 30 天 ${num(ov.docs_30d)}`, wan(ov.docs_all)]},
+    {label:'文档', value:num(ov.docs_all), sub:[wan(ov.docs_all), `近 30 天 ${num(ov.docs_30d)}`]},
     {label:'累计字数', value:num(ov.words_all), sub:`近 30 天 ${num(ov.words_30d)}`},
     {label:'小记', value:num(ov.notes_all), sub:`加入 ${num(ov.days_since_join)} 天`},
   ];
