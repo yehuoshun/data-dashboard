@@ -56,6 +56,8 @@ jobs:
           PY
 
       - name: 提交并推送新数据
+        env:
+          TZ: Asia/Shanghai   # 提交信息里的时间用北京时间，和迁移前的日志口径一致
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
