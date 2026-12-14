@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-14T03:23:13.604647+00:00",
+  "collected_at": "2026-12-14T03:27:38.551794+00:00",
   "sources": {
     "github": {
       "source": "github",
@@ -67,11 +67,6 @@
         ],
         "recent_active": [
           {
-            "name": "data-dashboard",
-            "pushed_at": "2026-12-14",
-            "private": false
-          },
-          {
             "name": "magpie-source",
             "pushed_at": "2026-12-14",
             "private": true
@@ -80,6 +75,11 @@
             "name": "video-copy-pipeline",
             "pushed_at": "2026-12-14",
             "private": true
+          },
+          {
+            "name": "data-dashboard",
+            "pushed_at": "2026-12-14",
+            "private": false
           },
           {
             "name": "agent-man",
@@ -119,20 +119,24 @@
         ]
       },
       "contributions": {
-        "d1": 99,
-        "d7": 414,
-        "d30": 2524,
-        "d365": 7228,
+        "d1": 100,
+        "d7": 415,
+        "d30": 2525,
+        "d365": 7229,
         "breakdown": {
-          "commits": 7111,
+          "commits": 7112,
           "issues": 21,
           "pulls": 15,
           "reviews": 0
-        }
+        },
+        "year_through": "2026-12-14",
+        "total": 7229,
+        "total_through": "2026-12-14",
+        "total_added": 19
       },
       "open_pr": 4,
       "open_issue": 18,
-      "collected_at": "2026-12-14T03:23:13.604666+00:00"
+      "collected_at": "2026-12-14T03:27:27.125645+00:00"
     },
     "yuque": {
       "source": "yuque",

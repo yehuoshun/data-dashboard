@@ -43,7 +43,11 @@ python3 collect.py --render-only   # 只渲染
 - `YUQUE_COOKIE`：语雀登录 Cookie。
 - `YUQUE_CTOKEN`：Cookie 中的 `yuque_ctoken` 值。
 
-活跃度统一用 GitHub「贡献数」口径（GraphQL `contributionsCollection`），和 GitHub 个人主页的贡献图一致；不用 commit 搜索接口——搜索只索引近一年、且有延迟，2026-12 实测个人主页近一年 7225 条贡献（其中提交 7108 条），搜索口径只有 7020 条。看板展示近 1/7/30/365 天贡献数，以及近一年贡献构成（提交 / issue / PR / 评审）；「累计提交」的链式账本已停用（GitHub 贡献接口只覆盖近一年）。
+活跃度统一用 GitHub「贡献数」口径（GraphQL `contributionsCollection`），和 GitHub 个人主页的贡献图一致；不用 commit 搜索接口——搜索只索引近一年、且有延迟，2026-12 实测个人主页近一年 7225 条贡献（其中提交 7108 条），搜索口径只有 7020 条。
+
+「累计贡献」：GitHub 贡献接口只覆盖近一年，累计值靠每日快照增量加算——每次采集把「近一年贡献」和上一份快照比，新增的差值并入累计，`total_added` 记录本次增量、`total_through` 记录累计统计到的日期。累计值只增不减：某天净贡献为负（旧贡献被挤出一年窗口）时不会倒扣，同一天重复运行也不重复计数。近一年窗口按「此刻往前 365 天」滚动，和个人主页的「in the last year」一致。
+
+看板展示累计贡献、近一年贡献（含提交 / issue / PR / 评审构成）、近 1/7/30/365 天贡献数。
 
 ## 依赖
 

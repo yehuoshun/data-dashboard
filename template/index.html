@@ -164,6 +164,7 @@ if(gh && gh.error){
   const b = (gh.contributions||{}).breakdown || {};
   const kpis = [
     {label:'仓库', value:num(gh.repos.total), sub:`公开 ${gh.user.public_repos} · 私有 ${gh.user.private_repos}`},
+    {label:'累计贡献', value:num(gh.contributions.total), sub:`近一年 ${num(gh.contributions.d365)} · 截至 ${esc(gh.contributions.total_through||'-')}`},
     {label:'近一年贡献', value:num(gh.contributions.d365), sub:`提交 ${num(b.commits)} · issue ${num(b.issues)} · PR ${num(b.pulls)}`},
     {label:'近 7 天贡献', value:num(gh.contributions.d7), sub:`近 30 天 ${num(gh.contributions.d30)}`},
     {label:'待办', value:num((gh.open_pr||0)+(gh.open_issue||0)), sub:`PR ${num(gh.open_pr)} · Issue ${num(gh.open_issue)}`},

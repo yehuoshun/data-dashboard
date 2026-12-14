@@ -38,6 +38,7 @@ class ContributionsTest(unittest.TestCase):
         self.assertEqual(
             result["breakdown"], {"commits": 7108, "issues": 21, "pulls": 15, "reviews": 0}
         )
+        self.assertEqual(result["year_through"], "2026-12-14")
 
     @patch("sources.github._graphql")
     def test_query_covers_four_windows_and_breaks_down_year(self, graphql):
@@ -47,9 +48,10 @@ class ContributionsTest(unittest.TestCase):
         self.assertIn('user(login: "yehuoshun")', query)
         self.assertIn("d1: contributionsCollection", query)
         self.assertIn("d365: contributionsCollection", query)
-        self.assertIn('to: "2026-12-14T03:00:00Z"', query)
+        self.assertIn('to: "2026-12-14T03:00:00Z"', query)     # 1 天窗口截止到此刻
         self.assertIn('from: "2026-12-13T03:00:00Z"', query)   # 1 天
-        self.assertIn('from: "2025-12-14T03:00:00Z"', query)   # 365 天
+        self.assertIn('from: "2025-12-14T03:00:00Z"', query)   # 近一年：此刻往前 365 天
+        self.assertIn('to: "2026-12-14T03:00:00Z"', query)
         self.assertIn("totalCommitContributions", query)
 
     @patch("sources.github._graphql", return_value={"user": None})
@@ -72,7 +74,7 @@ class ContributionsTest(unittest.TestCase):
 
         with patch("sources.github.urllib.request.urlopen", return_value=Resp()):
             with self.assertRaises(github.GitHubError) as ctx:
-                github._graphql("{ user(login: \"x\") { login } }", "token")
+                github._graphql('{ user(login: "x") { login } }', "token")
         self.assertIn("Could not resolve to a User", str(ctx.exception))
 
     def test_http_error_reports_status(self):
@@ -81,6 +83,39 @@ class ContributionsTest(unittest.TestCase):
             with self.assertRaises(github.GitHubError) as ctx:
                 github._graphql("{ viewer { login } }", "token")
         self.assertIn("HTTP 401", str(ctx.exception))
+
+
+class CumulativeContributionTest(unittest.TestCase):
+    """累计贡献的增量加算：首跑播种、次日加增量、同日不重复、窗口缩水不倒扣。"""
+
+    def test_first_run_seeds_from_year_total(self):
+        total, through, added = github._cumulative(7225, "2026-12-13", {})
+        self.assertEqual((total, through, added), (7225, "2026-12-13", 7225))
+
+    def test_next_day_adds_delta(self):
+        previous = {"contributions": {"total": 7228, "total_through": "2026-12-13"}}
+        total, through, added = github._cumulative(7240, "2026-12-14", previous)
+        self.assertEqual((total, through, added), (7240, "2026-12-14", 12))
+
+    def test_same_day_rerun_does_not_double_count(self):
+        previous = {"contributions": {"total": 7240, "total_through": "2026-12-14"}}
+        total, through, added = github._cumulative(7240, "2026-12-14", previous)
+        self.assertEqual((total, through, added), (7240, "2026-12-14", 0))
+
+    def test_window_shrink_does_not_decrease_total(self):
+        previous = {"contributions": {"total": 7240, "total_through": "2026-12-13"}}
+        total, through, added = github._cumulative(7200, "2026-12-14", previous)
+        self.assertEqual((total, through, added), (7240, "2026-12-14", 0))
+
+    def test_stale_snapshot_keeps_newer_through(self):
+        previous = {"contributions": {"total": 7240, "total_through": "2026-12-14"}}
+        total, through, added = github._cumulative(7230, "2026-12-10", previous)
+        self.assertEqual((total, through, added), (7240, "2026-12-14", 0))
+
+    def test_legacy_snapshot_without_contributions(self):
+        previous = {"commits": {"total": 6999, "total_through": "2026-12-13"}}
+        total, through, added = github._cumulative(7228, "2026-12-13", previous)
+        self.assertEqual((total, through, added), (7228, "2026-12-13", 7228))
 
 
 if __name__ == "__main__":
