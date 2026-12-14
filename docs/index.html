@@ -95,7 +95,7 @@ if(!window.echarts){
 </div>
 
 <script>
-const DATA = {"collected_at": "2026-12-14T03:00:25.752888+00:00", "sources": {"github": {"source": "github", "user": {"login": "yehuoshun", "name": "yehuoshun", "public_repos": 70, "private_repos": 10, "followers": 3}, "repos": {"total": 80, "stars_total": 38, "top_starred": [{"name": "yuque-ai-mcp", "stars": 14, "private": false}, {"name": "czn-auto", "stars": 6, "private": false}, {"name": "yuque-migration-skill", "stars": 4, "private": false}, {"name": "slay-the-spire-2-mod-skill", "stars": 3, "private": false}, {"name": "yehuoshun-notify", "stars": 2, "private": false}], "recent_active": [{"name": "magpie-source", "pushed_at": "2026-12-14", "private": true}, {"name": "video-copy-pipeline", "pushed_at": "2026-12-14", "private": true}, {"name": "agent-man", "pushed_at": "2026-12-13", "private": false}, {"name": "duet-night-abyss-local-server", "pushed_at": "2026-12-13", "private": true}, {"name": "fork-radar", "pushed_at": "2026-12-13", "private": false}]}, "commits": {"total": 6999, "total_through": "2026-12-13", "total_added": 77, "d1": 10, "d7": 359, "d30": 2273, "d365": 7020}, "open_pr": 4, "open_issue": 18, "collected_at": "2026-12-14T03:00:25.752907+00:00"}, "yuque": {"source": "yuque", "user": {"login": "yehuoshun"}, "overview": {"books_all": 1508, "books_30d": 114, "docs_all": 916220, "docs_30d": 144004, "notes_all": 10682, "words_all": 22669888774, "words_30d": 225718031, "days_since_join": 1818}, "editing": {"edit_times_all": 1076669, "edit_times_30d": 214730, "edit_days_all": 1428, "edit_days_30d": 28}, "engagement": {"liked_all": 7360}, "collected_at": "2026-12-14T03:00:40.521349+00:00"}}};
+const DATA = {"collected_at": "2026-12-14T03:20:51.308364+00:00", "sources": {"github": {"source": "github", "user": {"login": "yehuoshun", "name": null, "public_repos": 70, "private_repos": 10, "followers": 3}, "repos": {"total": 80, "stars_total": 39, "top_starred": [{"name": "yuque-ai-mcp", "stars": 14, "private": false}, {"name": "czn-auto", "stars": 6, "private": false}, {"name": "yuque-migration-skill", "stars": 4, "private": false}, {"name": "slay-the-spire-2-mod-skill", "stars": 3, "private": false}, {"name": "yehuoshun-notify", "stars": 2, "private": false}, {"name": "agent-man", "stars": 1, "private": false}, {"name": "yuque-import-skill", "stars": 1, "private": true}, {"name": "cn-reach", "stars": 1, "private": false}, {"name": "ai-live", "stars": 1, "private": false}, {"name": "awesome-china-mcp", "stars": 1, "private": false}], "recent_active": [{"name": "data-dashboard", "pushed_at": "2026-12-14", "private": false}, {"name": "magpie-source", "pushed_at": "2026-12-14", "private": true}, {"name": "video-copy-pipeline", "pushed_at": "2026-12-14", "private": true}, {"name": "agent-man", "pushed_at": "2026-12-13", "private": false}, {"name": "duet-night-abyss-local-server", "pushed_at": "2026-12-13", "private": true}, {"name": "fork-radar", "pushed_at": "2026-12-13", "private": false}, {"name": "yuque-import-skill", "pushed_at": "2026-12-12", "private": true}, {"name": "yuque-ai-mcp", "pushed_at": "2026-12-12", "private": false}, {"name": "promo-video-skill", "pushed_at": "2026-12-12", "private": false}, {"name": "slay-the-spire-2-mod-skill-archive", "pushed_at": "2026-12-12", "private": false}]}, "contributions": {"d1": 96, "d7": 411, "d30": 2521, "d365": 7225, "breakdown": {"commits": 7108, "issues": 21, "pulls": 15, "reviews": 0}}, "open_pr": 4, "open_issue": 18, "collected_at": "2026-12-14T03:20:42.149305+00:00"}, "yuque": {"source": "yuque", "user": {"login": "yehuoshun"}, "overview": {"books_all": 1508, "books_30d": 114, "docs_all": 916220, "docs_30d": 144004, "notes_all": 10682, "words_all": 22669888774, "words_30d": 225718031, "days_since_join": 1818}, "editing": {"edit_times_all": 1076669, "edit_times_30d": 214730, "edit_days_all": 1428, "edit_days_30d": 28}, "engagement": {"liked_all": 7360}, "collected_at": "2026-12-14T03:00:40.521349+00:00"}}};
 
 const $ = id => document.getElementById(id);
 const num = n => String(Number(n)||0);
@@ -161,17 +161,18 @@ const blocks = [];
 if(gh && gh.error){
   blocks.push(sourceBlock('github','GitHub','采集失败',[{label:'GitHub', err:gh.error}],[],null));
 }else if(gh && gh.user){
+  const b = (gh.contributions||{}).breakdown || {};
   const kpis = [
     {label:'仓库', value:num(gh.repos.total), sub:`公开 ${gh.user.public_repos} · 私有 ${gh.user.private_repos}`},
-    {label:'累计提交', value:gh.commits.total, sub:`截至 ${esc(gh.commits.total_through)} · 按日加算`},
-    {label:'近 7 天提交', value:num(gh.commits.d7), sub:`近 30 天 ${num(gh.commits.d30)}`},
+    {label:'近一年贡献', value:num(gh.contributions.d365), sub:`提交 ${num(b.commits)} · issue ${num(b.issues)} · PR ${num(b.pulls)}`},
+    {label:'近 7 天贡献', value:num(gh.contributions.d7), sub:`近 30 天 ${num(gh.contributions.d30)}`},
     {label:'待办', value:num((gh.open_pr||0)+(gh.open_issue||0)), sub:`PR ${num(gh.open_pr)} · Issue ${num(gh.open_issue)}`},
     {label:'总 Star', value:num(gh.repos.stars_total), sub:`关注者 ${num(gh.user.followers)}`},
   ];
   const starRows = (gh.repos.top_starred||[]).map(r=>li(r.name,'★ '+num(r.stars), r.private?'私有':'')).join('') || '<li class="empty">无数据</li>';
   const activeRows = (gh.repos.recent_active||[]).map(r=>li(r.name, esc(r.pushed_at||'-'), r.private?'私有':'')).join('') || '<li class="empty">无数据</li>';
   const panels = [
-    panel('提交趋势（近 1/7/30/365 天）','','chartCommits'),
+    panel('贡献趋势（近 1/7/30/365 天）','','chartCommits'),
     panel('Star 榜', starRows),
     panel('最近活跃仓库', activeRows),
   ];
@@ -205,13 +206,13 @@ if(yq && yq.error){
 $('sources').innerHTML = blocks.join('') || '<div class="empty">暂无数据</div>';
 
 /* ---------- 画图 ---------- */
-if(gh && gh.commits){
+if(gh && gh.contributions){
   chart('chartCommits', {
     grid:{left:52,right:16,top:26,bottom:32},
     tooltip:{trigger:'axis'},
     xAxis:Object.assign({type:'category', data:['近1天','近7天','近30天','近一年']}, axisCommon),
     yAxis:{type:'value', splitLine:{lineStyle:{color:'#232b3a'}}, axisLabel:{color:'#8b96a8', fontSize:11}},
-    series:[{type:'bar', data:[gh.commits.d1,gh.commits.d7,gh.commits.d30,gh.commits.d365],
+    series:[{type:'bar', data:[gh.contributions.d1,gh.contributions.d7,gh.contributions.d30,gh.contributions.d365],
       itemStyle:{color:'#58a6ff', borderRadius:[5,5,0,0]}, barWidth:'44%',
       label:{show:true, position:'top', color:'#e8ecf3', fontSize:11}}]
   });
