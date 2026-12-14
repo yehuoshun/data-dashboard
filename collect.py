@@ -28,15 +28,11 @@ DATA_PLACEHOLDER = "/*__DASHBOARD_DATA__*/"
 SOURCES = (("github", github), ("yuque", yuque))
 
 
-def collect_all(previous: dict | None = None) -> dict:
-    previous = previous or {}
+def collect_all() -> dict:
     result: dict = {"collected_at": datetime.now(timezone.utc).isoformat(), "sources": {}}
     for name, mod in SOURCES:
         try:
-            if name == "github":
-                result["sources"][name] = mod.collect(previous.get("sources", {}).get(name, {}))
-            else:
-                result["sources"][name] = mod.collect()
+            result["sources"][name] = mod.collect()
             print(f"  ✅ {name}")
         except Exception as e:  # noqa: BLE001 — 单源失败不拖垮整体
             result["sources"][name] = {"source": name, "error": str(e)}
@@ -68,8 +64,7 @@ def main() -> int:
         data = json.loads(data_file.read_text(encoding="utf-8"))
     else:
         print("采集数据源...")
-        previous = json.loads(data_file.read_text(encoding="utf-8")) if data_file.exists() else {}
-        data = collect_all(previous)
+        data = collect_all()
         data_file.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"  → {data_file.relative_to(ROOT)}")
 

@@ -1,18 +1,18 @@
 {
-  "collected_at": "2026-12-14T03:00:25.752888+00:00",
+  "collected_at": "2026-12-14T03:20:51.308364+00:00",
   "sources": {
     "github": {
       "source": "github",
       "user": {
         "login": "yehuoshun",
-        "name": "yehuoshun",
+        "name": null,
         "public_repos": 70,
         "private_repos": 10,
         "followers": 3
       },
       "repos": {
         "total": 80,
-        "stars_total": 38,
+        "stars_total": 39,
         "top_starred": [
           {
             "name": "yuque-ai-mcp",
@@ -38,9 +38,39 @@
             "name": "yehuoshun-notify",
             "stars": 2,
             "private": false
+          },
+          {
+            "name": "agent-man",
+            "stars": 1,
+            "private": false
+          },
+          {
+            "name": "yuque-import-skill",
+            "stars": 1,
+            "private": true
+          },
+          {
+            "name": "cn-reach",
+            "stars": 1,
+            "private": false
+          },
+          {
+            "name": "ai-live",
+            "stars": 1,
+            "private": false
+          },
+          {
+            "name": "awesome-china-mcp",
+            "stars": 1,
+            "private": false
           }
         ],
         "recent_active": [
+          {
+            "name": "data-dashboard",
+            "pushed_at": "2026-12-14",
+            "private": false
+          },
           {
             "name": "magpie-source",
             "pushed_at": "2026-12-14",
@@ -65,21 +95,44 @@
             "name": "fork-radar",
             "pushed_at": "2026-12-13",
             "private": false
+          },
+          {
+            "name": "yuque-import-skill",
+            "pushed_at": "2026-12-12",
+            "private": true
+          },
+          {
+            "name": "yuque-ai-mcp",
+            "pushed_at": "2026-12-12",
+            "private": false
+          },
+          {
+            "name": "promo-video-skill",
+            "pushed_at": "2026-12-12",
+            "private": false
+          },
+          {
+            "name": "slay-the-spire-2-mod-skill-archive",
+            "pushed_at": "2026-12-12",
+            "private": false
           }
         ]
       },
-      "commits": {
-        "total": 6999,
-        "total_through": "2026-12-13",
-        "total_added": 77,
-        "d1": 10,
-        "d7": 359,
-        "d30": 2273,
-        "d365": 7020
+      "contributions": {
+        "d1": 96,
+        "d7": 411,
+        "d30": 2521,
+        "d365": 7225,
+        "breakdown": {
+          "commits": 7108,
+          "issues": 21,
+          "pulls": 15,
+          "reviews": 0
+        }
       },
       "open_pr": 4,
       "open_issue": 18,
-      "collected_at": "2026-12-14T03:00:25.752907+00:00"
+      "collected_at": "2026-12-14T03:20:42.149305+00:00"
     },
     "yuque": {
       "source": "yuque",

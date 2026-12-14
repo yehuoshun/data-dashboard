@@ -17,7 +17,7 @@ flowchart LR
 
 | 源 | 方式 | 采集内容 |
 |---|---|---|
-| GitHub | REST API（urllib，token） | 仓库数、commit 趋势（1/7/30/365天）、open PR/Issue、Star 榜、最近活跃 |
+| GitHub | REST + GraphQL（urllib，token） | 贡献数（近 1/7/30/365 天，近一年含提交/issue/PR/评审构成）、仓库数、open PR/Issue、Star 榜、最近活跃 |
 | 语雀 | mcporter → `yuque_get_editor_center` | 知识库/文档/小记数、字数、编辑次数/天数、获赞 |
 
 ## 用法
@@ -43,7 +43,7 @@ python3 collect.py --render-only   # 只渲染
 - `YUQUE_COOKIE`：语雀登录 Cookie。
 - `YUQUE_CTOKEN`：Cookie 中的 `yuque_ctoken` 值。
 
-GitHub 的「累计提交」不再直接采用原生搜索总数（搜索结果只覆盖近一年）。首次以旧看板快照为基线，之后逐个补算尚未入账的**完整 UTC 日期**并加算；`total_through` 记录已入账截止日。当天数据次日才入账，同一天重复运行不会重复计数，停跑数日会自动补齐。近 1/7/30/365 天趋势仍采用原生滚动窗口统计。
+活跃度统一用 GitHub「贡献数」口径（GraphQL `contributionsCollection`），和 GitHub 个人主页的贡献图一致；不用 commit 搜索接口——搜索只索引近一年、且有延迟，2026-12 实测个人主页近一年 7225 条贡献（其中提交 7108 条），搜索口径只有 7020 条。看板展示近 1/7/30/365 天贡献数，以及近一年贡献构成（提交 / issue / PR / 评审）；「累计提交」的链式账本已停用（GitHub 贡献接口只覆盖近一年）。
 
 ## 依赖
 
