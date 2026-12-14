@@ -99,6 +99,12 @@ const DATA = /*__DASHBOARD_DATA__*/;
 
 const $ = id => document.getElementById(id);
 const num = n => String(Number(n)||0);
+const wan = n => {
+  n = Number(n)||0;
+  const w = Math.floor(n/10000), r = n%10000;
+  if(!w) return String(n);
+  return r ? `${w}万${r}` : `${w}万`;
+};
 const big = n => {
   n = Number(n)||0;
   if(n >= 1e8) return (n/1e8).toFixed(2).replace(/\.?0+$/,'') + ' 亿';
@@ -188,7 +194,7 @@ if(yq && yq.error){
   const ov = yq.overview, ed = yq.editing;
   const kpis = [
     {label:'知识库', value:num(ov.books_all), sub:`近 30 天新增 ${num(ov.books_30d)}`},
-    {label:'文档', value:num(ov.docs_all), sub:`近 30 天 ${num(ov.docs_30d)}`},
+    {label:'文档', value:num(ov.docs_all), sub:[`近 30 天 ${num(ov.docs_30d)}`, wan(ov.docs_all)]},
     {label:'累计字数', value:num(ov.words_all), sub:`近 30 天 ${num(ov.words_30d)}`},
     {label:'小记', value:num(ov.notes_all), sub:`加入 ${num(ov.days_since_join)} 天`},
   ];
