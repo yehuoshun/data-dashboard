@@ -3,9 +3,13 @@
 需要环境变量之一：GITHUB_PAT_CLASSIC / GITHUB_PAT_FINEGRAINED / GITHUB_TOKEN
 （见 ~/.openclaw/secrets/credentials.env）
 
-口径说明：活跃度统一用 GitHub「贡献数」（contributionsCollection），而不是 commit 搜索接口。
-搜索接口只索引近一年、且有延迟，和 GitHub 个人主页的贡献图对不上（2026-12 实测：
-个人主页近一年 7225 条贡献，其中提交 7108 条，而搜索口径只有 7020 条）。
+口径说明：活跃度用 GitHub「贡献数」（contributionsCollection），和 GitHub 个人主页的
+贡献图一致；不用 commit 搜索接口——它只索引近一年、且有延迟（2026-12 实测个人主页近一年
+7225 条贡献、其中提交 7108 条，搜索口径只有 7020 条）。
+
+「累计贡献」：GitHub 贡献接口只覆盖近一年，所以累计值靠每日快照增量加算——每次采集把
+「近一年贡献」与上一份快照比，新增的差值并入累计；累计值只增不减（周末/寒暑假把窗口里的
+旧贡献挤出去也不会倒扣），同一天重复运行不会重复计数。
 """
 
 from __future__ import annotations
@@ -20,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 API = "https://api.github.com"
 _TOKEN_KEYS = ("GITHUB_PAT_CLASSIC", "GITHUB_PAT_FINEGRAINED", "GITHUB_TOKEN")
 
-# 看板时间窗口：1/7/30/365 天；365 天那次顺带拆出贡献构成
+# 看板时间窗口：1/7/30/365 天，都按「此刻往前」滚动，和 GitHub 个人主页一致。
 WINDOWS = (("d1", 1), ("d7", 7), ("d30", 30), ("d365", 365))
 _YEAR_BREAKDOWN = (
     " totalCommitContributions totalIssueContributions"
@@ -79,13 +83,22 @@ def _iso(dt: datetime) -> str:
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _year_window(now: datetime) -> tuple[datetime, datetime]:
+    """近一年窗口：此刻往前 365 天（和 GitHub 个人主页的「in the last year」一致）。"""
+    return now - timedelta(days=365), now
+
+
 def _contributions(login: str, token: str, now: datetime) -> dict:
     """近 1/7/30/365 天贡献数 + 近一年贡献构成（提交 / issue / PR / 评审）。"""
-    end = _iso(now)
+    year_from, year_to = _year_window(now)
     parts = []
     for alias, days in WINDOWS:
-        start = _iso(now - timedelta(days=days))
-        extra = _YEAR_BREAKDOWN if alias == "d365" else ""
+        if alias == "d365":
+            extra = _YEAR_BREAKDOWN
+            start, end = _iso(year_from), _iso(year_to)
+        else:
+            extra = ""
+            start, end = _iso(now - timedelta(days=days)), _iso(now)
         parts.append(
             f'{alias}: contributionsCollection(from: "{start}", to: "{end}") '
             f"{{ contributionCalendar {{ totalContributions }}{extra} }}"
@@ -107,10 +120,27 @@ def _contributions(login: str, token: str, now: datetime) -> dict:
         "pulls": int(year.get("totalPullRequestContributions") or 0),
         "reviews": int(year.get("totalPullRequestReviewContributions") or 0),
     }
+    result["year_through"] = year_to.date().isoformat()
     return result
 
 
-def collect() -> dict:
+def _cumulative(year_total: int, through: str, previous: dict | None) -> tuple[int, str, int]:
+    """累计贡献 = 上一份快照累计 + 近一年窗口新增；只增不减。
+
+    返回 (total, total_through, total_added)。
+    """
+    prev = (previous or {}).get("contributions") or {}
+    try:
+        prev_total = int(prev.get("total") or 0)
+    except (TypeError, ValueError):
+        prev_total = 0
+    prev_through = prev.get("total_through") or ""
+    latest_through = max(prev_through, through) if prev_through else through
+    total = max(prev_total, int(year_total))
+    return total, latest_through, total - prev_total
+
+
+def collect(previous: dict | None = None) -> dict:
     token = _token()
     now = datetime.now(timezone.utc)
     user = _get("/user", token)
@@ -131,6 +161,14 @@ def collect() -> dict:
 
     top_starred = sorted(repos, key=lambda r: r.get("stargazers_count") or 0, reverse=True)[:10]
     recent_active = sorted(repos, key=lambda r: r.get("pushed_at") or "", reverse=True)[:10]
+
+    contributions = _contributions(login, token, now)
+    total, total_through, total_added = _cumulative(
+        contributions["d365"], contributions["year_through"], previous
+    )
+    contributions.update(
+        total=total, total_through=total_through, total_added=total_added
+    )
 
     return {
         "source": "github",
@@ -154,7 +192,7 @@ def collect() -> dict:
                 for r in recent_active
             ],
         },
-        "contributions": _contributions(login, token, now),
+        "contributions": contributions,
         "open_pr": _count("/search/issues", f"author:{login} is:pr is:open", token),
         "open_issue": _count("/search/issues", f"author:{login} is:issue is:open", token),
         "collected_at": now.isoformat(),
