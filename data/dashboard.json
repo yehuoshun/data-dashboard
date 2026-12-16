@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-15T12:41:51.444134+00:00",
+  "collected_at": "2026-12-16T07:43:00.882621+00:00",
   "sources": {
     "github": {
       "source": "github",
@@ -67,19 +67,29 @@
         ],
         "recent_active": [
           {
+            "name": "video-copy-pipeline",
+            "pushed_at": "2026-12-16",
+            "private": true
+          },
+          {
+            "name": "magpie-source",
+            "pushed_at": "2026-12-16",
+            "private": true
+          },
+          {
+            "name": "fork-radar",
+            "pushed_at": "2026-12-15",
+            "private": false
+          },
+          {
             "name": "agent-man-gateway",
             "pushed_at": "2026-12-15",
             "private": false
           },
           {
-            "name": "magpie-source",
+            "name": "data-dashboard",
             "pushed_at": "2026-12-15",
-            "private": true
-          },
-          {
-            "name": "video-copy-pipeline",
-            "pushed_at": "2026-12-15",
-            "private": true
+            "private": false
           },
           {
             "name": "agent-man-yuQue",
@@ -87,17 +97,7 @@
             "private": false
           },
           {
-            "name": "fork-radar",
-            "pushed_at": "2026-12-14",
-            "private": false
-          },
-          {
             "name": "agent-man",
-            "pushed_at": "2026-12-14",
-            "private": false
-          },
-          {
-            "name": "data-dashboard",
             "pushed_at": "2026-12-14",
             "private": false
           },
@@ -119,24 +119,24 @@
         ]
       },
       "contributions": {
-        "d1": 208,
-        "d7": 558,
-        "d30": 2520,
-        "d365": 7418,
+        "d1": 127,
+        "d7": 572,
+        "d30": 2490,
+        "d365": 7463,
         "breakdown": {
-          "commits": 7301,
+          "commits": 7347,
           "issues": 21,
           "pulls": 15,
           "reviews": 0
         },
-        "year_through": "2026-12-15",
-        "total": 7418,
-        "total_through": "2026-12-15",
-        "total_added": 175
+        "year_through": "2026-12-16",
+        "total": 7463,
+        "total_through": "2026-12-16",
+        "total_added": 45
       },
       "open_pr": 4,
-      "open_issue": 18,
-      "collected_at": "2026-12-15T12:41:51.444153+00:00"
+      "open_issue": 17,
+      "collected_at": "2026-12-16T07:43:00.882638+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -144,25 +144,25 @@
         "login": "yehuoshun"
       },
       "overview": {
-        "books_all": 1508,
-        "books_30d": 108,
-        "docs_all": 916222,
-        "docs_30d": 129496,
+        "books_all": 1509,
+        "books_30d": 106,
+        "docs_all": 916232,
+        "docs_30d": 117641,
         "notes_all": 10682,
-        "words_all": 22669889600,
-        "words_30d": 206120270,
-        "days_since_join": 1819
+        "words_all": 22669890732,
+        "words_30d": 196276026,
+        "days_since_join": 1820
       },
       "editing": {
-        "edit_times_all": 1076677,
-        "edit_times_30d": 187260,
-        "edit_days_all": 1429,
+        "edit_times_all": 1076697,
+        "edit_times_30d": 161671,
+        "edit_days_all": 1430,
         "edit_days_30d": 28
       },
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-12-15T12:42:02.359143+00:00"
+      "collected_at": "2026-12-16T07:43:12.275838+00:00"
     }
   }
 }
