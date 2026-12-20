@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T19:51:09.833013+00:00",
+  "collected_at": "2026-12-20T20:06:37.498997+00:00",
   "sources": {
     "github": {
       "source": "github",
@@ -12,11 +12,11 @@
       },
       "repos": {
         "total": 82,
-        "stars_total": 39,
+        "stars_total": 40,
         "top_starred": [
           {
             "name": "yuque-ai-mcp",
-            "stars": 14,
+            "stars": 15,
             "private": false
           },
           {
@@ -40,6 +40,11 @@
             "private": false
           },
           {
+            "name": "ai-live",
+            "stars": 1,
+            "private": false
+          },
+          {
             "name": "STS2-ShunMod",
             "stars": 1,
             "private": false
@@ -58,28 +63,38 @@
             "name": "cn-reach",
             "stars": 1,
             "private": false
-          },
-          {
-            "name": "ai-live",
-            "stars": 1,
-            "private": false
           }
         ],
         "recent_active": [
           {
-            "name": "duet-night-abyss-local-server",
-            "pushed_at": "2026-12-19",
-            "private": true
+            "name": "ai-live",
+            "pushed_at": "2026-12-20",
+            "private": false
           },
           {
             "name": "magpie-source",
-            "pushed_at": "2026-12-19",
+            "pushed_at": "2026-12-20",
+            "private": true
+          },
+          {
+            "name": "video-copy-pipeline",
+            "pushed_at": "2026-12-20",
             "private": true
           },
           {
             "name": "fork-radar",
+            "pushed_at": "2026-12-20",
+            "private": false
+          },
+          {
+            "name": "data-dashboard",
             "pushed_at": "2026-12-19",
             "private": false
+          },
+          {
+            "name": "duet-night-abyss-local-server",
+            "pushed_at": "2026-12-19",
+            "private": true
           },
           {
             "name": "game-mod-index",
@@ -87,19 +102,9 @@
             "private": false
           },
           {
-            "name": "data-dashboard",
-            "pushed_at": "2026-12-18",
-            "private": false
-          },
-          {
             "name": "STS2-ShunMod",
             "pushed_at": "2026-12-18",
             "private": false
-          },
-          {
-            "name": "video-copy-pipeline",
-            "pushed_at": "2026-12-18",
-            "private": true
           },
           {
             "name": "board-skills",
@@ -110,33 +115,28 @@
             "name": "self-media-platform",
             "pushed_at": "2026-12-17",
             "private": false
-          },
-          {
-            "name": "agent-man-gateway",
-            "pushed_at": "2026-12-15",
-            "private": false
           }
         ]
       },
       "contributions": {
-        "d1": 80,
-        "d7": 650,
-        "d30": 2286,
-        "d365": 7643,
+        "d1": 60,
+        "d7": 570,
+        "d30": 2233,
+        "d365": 7706,
         "breakdown": {
-          "commits": 7525,
+          "commits": 7588,
           "issues": 21,
           "pulls": 15,
           "reviews": 0
         },
-        "year_through": "2026-12-19",
-        "total": 7643,
-        "total_through": "2026-12-19",
-        "total_added": 18
+        "year_through": "2026-12-20",
+        "total": 7706,
+        "total_through": "2026-12-20",
+        "total_added": 63
       },
       "open_pr": 4,
       "open_issue": 17,
-      "collected_at": "2026-12-19T19:51:09.833031+00:00"
+      "collected_at": "2026-12-20T20:06:37.499017+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -145,24 +145,24 @@
       },
       "overview": {
         "books_all": 1509,
-        "books_30d": 94,
-        "docs_all": 916237,
-        "docs_30d": 79450,
+        "books_30d": 88,
+        "docs_all": 916279,
+        "docs_30d": 69432,
         "notes_all": 10682,
-        "words_all": 22669891082,
-        "words_30d": 130244837,
-        "days_since_join": 1824
+        "words_all": 22669895444,
+        "words_30d": 111790935,
+        "days_since_join": 1825
       },
       "editing": {
-        "edit_times_all": 1076718,
-        "edit_times_30d": 88082,
-        "edit_days_all": 1433,
+        "edit_times_all": 1076760,
+        "edit_times_30d": 69722,
+        "edit_days_all": 1434,
         "edit_days_30d": 28
       },
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-12-19T19:51:19.835265+00:00"
+      "collected_at": "2026-12-20T20:06:47.357984+00:00"
     }
   }
 }
