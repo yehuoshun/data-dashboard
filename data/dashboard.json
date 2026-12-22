@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-21T23:03:02.049413+00:00",
+  "collected_at": "2026-12-22T21:29:17.666344+00:00",
   "sources": {
     "github": {
       "source": "github",
@@ -67,23 +67,23 @@
         ],
         "recent_active": [
           {
-            "name": "magpie-source",
-            "pushed_at": "2026-12-21",
+            "name": "video-copy-pipeline",
+            "pushed_at": "2026-12-22",
             "private": true
           },
           {
-            "name": "video-copy-pipeline",
-            "pushed_at": "2026-12-21",
+            "name": "magpie-source",
+            "pushed_at": "2026-12-22",
             "private": true
           },
           {
             "name": "fork-radar",
-            "pushed_at": "2026-12-21",
+            "pushed_at": "2026-12-22",
             "private": false
           },
           {
             "name": "data-dashboard",
-            "pushed_at": "2026-12-20",
+            "pushed_at": "2026-12-21",
             "private": false
           },
           {
@@ -119,24 +119,24 @@
         ]
       },
       "contributions": {
-        "d1": 118,
-        "d7": 547,
-        "d30": 2061,
-        "d365": 7770,
+        "d1": 99,
+        "d7": 454,
+        "d30": 1998,
+        "d365": 7805,
         "breakdown": {
-          "commits": 7652,
+          "commits": 7687,
           "issues": 21,
           "pulls": 15,
           "reviews": 0
         },
-        "year_through": "2026-12-21",
-        "total": 7770,
-        "total_through": "2026-12-21",
-        "total_added": 64
+        "year_through": "2026-12-22",
+        "total": 7805,
+        "total_through": "2026-12-22",
+        "total_added": 35
       },
       "open_pr": 4,
       "open_issue": 17,
-      "collected_at": "2026-12-21T23:03:02.049430+00:00"
+      "collected_at": "2026-12-22T21:29:17.666363+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -145,24 +145,24 @@
       },
       "overview": {
         "books_all": 1509,
-        "books_30d": 74,
-        "docs_all": 916279,
-        "docs_30d": 68986,
+        "books_30d": 70,
+        "docs_all": 916280,
+        "docs_30d": 68882,
         "notes_all": 10682,
-        "words_all": 22669895444,
-        "words_30d": 111497231,
-        "days_since_join": 1826
+        "words_all": 22669895711,
+        "words_30d": 110994095,
+        "days_since_join": 1827
       },
       "editing": {
-        "edit_times_all": 1076764,
-        "edit_times_30d": 69269,
-        "edit_days_all": 1435,
+        "edit_times_all": 1076772,
+        "edit_times_30d": 69172,
+        "edit_days_all": 1436,
         "edit_days_30d": 28
       },
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-12-21T23:03:11.949159+00:00"
+      "collected_at": "2026-12-22T21:29:27.766209+00:00"
     }
   }
 }
