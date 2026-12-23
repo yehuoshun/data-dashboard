@@ -1,17 +1,17 @@
 {
-  "collected_at": "2026-12-22T21:29:17.666344+00:00",
+  "collected_at": "2026-12-23T21:21:02.099347+00:00",
   "sources": {
     "github": {
       "source": "github",
       "user": {
         "login": "yehuoshun",
         "name": null,
-        "public_repos": 72,
-        "private_repos": 10,
+        "public_repos": 73,
+        "private_repos": 11,
         "followers": 3
       },
       "repos": {
-        "total": 82,
+        "total": 84,
         "stars_total": 40,
         "top_starred": [
           {
@@ -68,22 +68,42 @@
         "recent_active": [
           {
             "name": "video-copy-pipeline",
-            "pushed_at": "2026-12-22",
+            "pushed_at": "2026-12-23",
+            "private": true
+          },
+          {
+            "name": "duet-night-abyss-local-server",
+            "pushed_at": "2026-12-23",
             "private": true
           },
           {
             "name": "magpie-source",
-            "pushed_at": "2026-12-22",
+            "pushed_at": "2026-12-23",
             "private": true
           },
           {
+            "name": "watchtower",
+            "pushed_at": "2026-12-23",
+            "private": false
+          },
+          {
+            "name": "Endfield",
+            "pushed_at": "2026-12-23",
+            "private": true
+          },
+          {
+            "name": "yuque-ai-mcp",
+            "pushed_at": "2026-12-23",
+            "private": false
+          },
+          {
             "name": "fork-radar",
-            "pushed_at": "2026-12-22",
+            "pushed_at": "2026-12-23",
             "private": false
           },
           {
             "name": "data-dashboard",
-            "pushed_at": "2026-12-21",
+            "pushed_at": "2026-12-22",
             "private": false
           },
           {
@@ -92,51 +112,31 @@
             "private": false
           },
           {
-            "name": "duet-night-abyss-local-server",
-            "pushed_at": "2026-12-19",
-            "private": true
-          },
-          {
             "name": "game-mod-index",
             "pushed_at": "2026-12-19",
-            "private": false
-          },
-          {
-            "name": "STS2-ShunMod",
-            "pushed_at": "2026-12-18",
-            "private": false
-          },
-          {
-            "name": "board-skills",
-            "pushed_at": "2026-12-18",
-            "private": false
-          },
-          {
-            "name": "self-media-platform",
-            "pushed_at": "2026-12-17",
             "private": false
           }
         ]
       },
       "contributions": {
-        "d1": 99,
-        "d7": 454,
-        "d30": 1998,
-        "d365": 7805,
+        "d1": 70,
+        "d7": 381,
+        "d30": 1939,
+        "d365": 7839,
         "breakdown": {
-          "commits": 7687,
-          "issues": 21,
+          "commits": 7720,
+          "issues": 20,
           "pulls": 15,
           "reviews": 0
         },
-        "year_through": "2026-12-22",
-        "total": 7805,
-        "total_through": "2026-12-22",
-        "total_added": 35
+        "year_through": "2026-12-23",
+        "total": 7839,
+        "total_through": "2026-12-23",
+        "total_added": 34
       },
       "open_pr": 4,
       "open_issue": 17,
-      "collected_at": "2026-12-22T21:29:17.666363+00:00"
+      "collected_at": "2026-12-23T21:21:02.099369+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -145,24 +145,24 @@
       },
       "overview": {
         "books_all": 1509,
-        "books_30d": 70,
-        "docs_all": 916280,
-        "docs_30d": 68882,
+        "books_30d": 59,
+        "docs_all": 916281,
+        "docs_30d": 53826,
         "notes_all": 10682,
-        "words_all": 22669895711,
-        "words_30d": 110994095,
-        "days_since_join": 1827
+        "words_all": 22669895714,
+        "words_30d": 89936587,
+        "days_since_join": 1828
       },
       "editing": {
-        "edit_times_all": 1076772,
-        "edit_times_30d": 69172,
-        "edit_days_all": 1436,
+        "edit_times_all": 1076779,
+        "edit_times_30d": 54121,
+        "edit_days_all": 1437,
         "edit_days_30d": 28
       },
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-12-22T21:29:27.766209+00:00"
+      "collected_at": "2026-12-23T21:21:12.523396+00:00"
     }
   }
 }
