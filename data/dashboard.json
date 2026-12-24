@@ -1,17 +1,17 @@
 {
-  "collected_at": "2026-12-23T21:21:02.099347+00:00",
+  "collected_at": "2026-12-24T21:18:52.414749+00:00",
   "sources": {
     "github": {
       "source": "github",
       "user": {
         "login": "yehuoshun",
         "name": null,
-        "public_repos": 73,
-        "private_repos": 11,
+        "public_repos": 74,
+        "private_repos": 12,
         "followers": 3
       },
       "repos": {
-        "total": 84,
+        "total": 86,
         "stars_total": 40,
         "top_starred": [
           {
@@ -67,17 +67,37 @@
         ],
         "recent_active": [
           {
-            "name": "video-copy-pipeline",
-            "pushed_at": "2026-12-23",
-            "private": true
-          },
-          {
-            "name": "duet-night-abyss-local-server",
-            "pushed_at": "2026-12-23",
-            "private": true
+            "name": "dsh-prompt-nul-guard",
+            "pushed_at": "2026-12-24",
+            "private": false
           },
           {
             "name": "magpie-source",
+            "pushed_at": "2026-12-24",
+            "private": true
+          },
+          {
+            "name": "Cabbird-1.6.1",
+            "pushed_at": "2026-12-24",
+            "private": true
+          },
+          {
+            "name": "video-copy-pipeline",
+            "pushed_at": "2026-12-24",
+            "private": true
+          },
+          {
+            "name": "fork-radar",
+            "pushed_at": "2026-12-24",
+            "private": false
+          },
+          {
+            "name": "data-dashboard",
+            "pushed_at": "2026-12-23",
+            "private": false
+          },
+          {
+            "name": "duet-night-abyss-local-server",
             "pushed_at": "2026-12-23",
             "private": true
           },
@@ -95,48 +115,28 @@
             "name": "yuque-ai-mcp",
             "pushed_at": "2026-12-23",
             "private": false
-          },
-          {
-            "name": "fork-radar",
-            "pushed_at": "2026-12-23",
-            "private": false
-          },
-          {
-            "name": "data-dashboard",
-            "pushed_at": "2026-12-22",
-            "private": false
-          },
-          {
-            "name": "ai-live",
-            "pushed_at": "2026-12-20",
-            "private": false
-          },
-          {
-            "name": "game-mod-index",
-            "pushed_at": "2026-12-19",
-            "private": false
           }
         ]
       },
       "contributions": {
-        "d1": 70,
-        "d7": 381,
-        "d30": 1939,
-        "d365": 7839,
+        "d1": 92,
+        "d7": 372,
+        "d30": 1977,
+        "d365": 7896,
         "breakdown": {
-          "commits": 7720,
+          "commits": 7775,
           "issues": 20,
           "pulls": 15,
           "reviews": 0
         },
-        "year_through": "2026-12-23",
-        "total": 7839,
-        "total_through": "2026-12-23",
-        "total_added": 34
+        "year_through": "2026-12-24",
+        "total": 7896,
+        "total_through": "2026-12-24",
+        "total_added": 57
       },
       "open_pr": 4,
       "open_issue": 17,
-      "collected_at": "2026-12-23T21:21:02.099369+00:00"
+      "collected_at": "2026-12-24T21:18:52.414763+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -146,23 +146,23 @@
       "overview": {
         "books_all": 1509,
         "books_30d": 59,
-        "docs_all": 916281,
-        "docs_30d": 53826,
+        "docs_all": 916292,
+        "docs_30d": 53836,
         "notes_all": 10682,
-        "words_all": 22669895714,
-        "words_30d": 89936587,
-        "days_since_join": 1828
+        "words_all": 22669897404,
+        "words_30d": 89938228,
+        "days_since_join": 1829
       },
       "editing": {
-        "edit_times_all": 1076779,
-        "edit_times_30d": 54121,
-        "edit_days_all": 1437,
+        "edit_times_all": 1076799,
+        "edit_times_30d": 54138,
+        "edit_days_all": 1438,
         "edit_days_30d": 28
       },
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-12-23T21:21:12.523396+00:00"
+      "collected_at": "2026-12-24T21:19:02.613194+00:00"
     }
   }
 }
