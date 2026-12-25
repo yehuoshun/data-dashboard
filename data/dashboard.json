@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-24T21:18:52.414749+00:00",
+  "collected_at": "2026-12-25T21:20:29.863600+00:00",
   "sources": {
     "github": {
       "source": "github",
@@ -67,38 +67,38 @@
         ],
         "recent_active": [
           {
+            "name": "magpie-source",
+            "pushed_at": "2026-12-25",
+            "private": true
+          },
+          {
+            "name": "duet-night-abyss-local-server",
+            "pushed_at": "2026-12-25",
+            "private": true
+          },
+          {
+            "name": "video-copy-pipeline",
+            "pushed_at": "2026-12-25",
+            "private": true
+          },
+          {
+            "name": "fork-radar",
+            "pushed_at": "2026-12-25",
+            "private": false
+          },
+          {
+            "name": "data-dashboard",
+            "pushed_at": "2026-12-24",
+            "private": false
+          },
+          {
             "name": "dsh-prompt-nul-guard",
             "pushed_at": "2026-12-24",
             "private": false
           },
           {
-            "name": "magpie-source",
-            "pushed_at": "2026-12-24",
-            "private": true
-          },
-          {
             "name": "Cabbird-1.6.1",
             "pushed_at": "2026-12-24",
-            "private": true
-          },
-          {
-            "name": "video-copy-pipeline",
-            "pushed_at": "2026-12-24",
-            "private": true
-          },
-          {
-            "name": "fork-radar",
-            "pushed_at": "2026-12-24",
-            "private": false
-          },
-          {
-            "name": "data-dashboard",
-            "pushed_at": "2026-12-23",
-            "private": false
-          },
-          {
-            "name": "duet-night-abyss-local-server",
-            "pushed_at": "2026-12-23",
             "private": true
           },
           {
@@ -119,24 +119,24 @@
         ]
       },
       "contributions": {
-        "d1": 92,
-        "d7": 372,
-        "d30": 1977,
-        "d365": 7896,
+        "d1": 115,
+        "d7": 389,
+        "d30": 1916,
+        "d365": 7954,
         "breakdown": {
-          "commits": 7775,
+          "commits": 7833,
           "issues": 20,
           "pulls": 15,
           "reviews": 0
         },
-        "year_through": "2026-12-24",
-        "total": 7896,
-        "total_through": "2026-12-24",
-        "total_added": 57
+        "year_through": "2026-12-25",
+        "total": 7954,
+        "total_through": "2026-12-25",
+        "total_added": 58
       },
       "open_pr": 4,
       "open_issue": 17,
-      "collected_at": "2026-12-24T21:18:52.414763+00:00"
+      "collected_at": "2026-12-25T21:20:29.863621+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -146,23 +146,23 @@
       "overview": {
         "books_all": 1509,
         "books_30d": 59,
-        "docs_all": 916292,
-        "docs_30d": 53836,
+        "docs_all": 916293,
+        "docs_30d": 53837,
         "notes_all": 10682,
-        "words_all": 22669897404,
-        "words_30d": 89938228,
-        "days_since_join": 1829
+        "words_all": 22669897408,
+        "words_30d": 89938232,
+        "days_since_join": 1830
       },
       "editing": {
-        "edit_times_all": 1076799,
-        "edit_times_30d": 54138,
-        "edit_days_all": 1438,
+        "edit_times_all": 1076805,
+        "edit_times_30d": 54141,
+        "edit_days_all": 1439,
         "edit_days_30d": 28
       },
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-12-24T21:19:02.613194+00:00"
+      "collected_at": "2026-12-25T21:20:39.647902+00:00"
     }
   }
 }
