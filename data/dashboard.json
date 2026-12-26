@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-25T21:20:29.863600+00:00",
+  "collected_at": "2026-12-26T20:09:00.961805+00:00",
   "sources": {
     "github": {
       "source": "github",
@@ -12,11 +12,11 @@
       },
       "repos": {
         "total": 86,
-        "stars_total": 40,
+        "stars_total": 41,
         "top_starred": [
           {
             "name": "yuque-ai-mcp",
-            "stars": 15,
+            "stars": 16,
             "private": false
           },
           {
@@ -67,29 +67,29 @@
         ],
         "recent_active": [
           {
-            "name": "magpie-source",
-            "pushed_at": "2026-12-25",
+            "name": "duet-night-abyss-local-server",
+            "pushed_at": "2026-12-26",
             "private": true
           },
           {
-            "name": "duet-night-abyss-local-server",
-            "pushed_at": "2026-12-25",
+            "name": "magpie-source",
+            "pushed_at": "2026-12-26",
             "private": true
+          },
+          {
+            "name": "fork-radar",
+            "pushed_at": "2026-12-26",
+            "private": false
+          },
+          {
+            "name": "data-dashboard",
+            "pushed_at": "2026-12-25",
+            "private": false
           },
           {
             "name": "video-copy-pipeline",
             "pushed_at": "2026-12-25",
             "private": true
-          },
-          {
-            "name": "fork-radar",
-            "pushed_at": "2026-12-25",
-            "private": false
-          },
-          {
-            "name": "data-dashboard",
-            "pushed_at": "2026-12-24",
-            "private": false
           },
           {
             "name": "dsh-prompt-nul-guard",
@@ -119,24 +119,24 @@
         ]
       },
       "contributions": {
-        "d1": 115,
-        "d7": 389,
-        "d30": 1916,
-        "d365": 7954,
+        "d1": 99,
+        "d7": 350,
+        "d30": 1927,
+        "d365": 7995,
         "breakdown": {
-          "commits": 7833,
+          "commits": 7874,
           "issues": 20,
           "pulls": 15,
           "reviews": 0
         },
-        "year_through": "2026-12-25",
-        "total": 7954,
-        "total_through": "2026-12-25",
-        "total_added": 58
+        "year_through": "2026-12-26",
+        "total": 7995,
+        "total_through": "2026-12-26",
+        "total_added": 41
       },
       "open_pr": 4,
       "open_issue": 17,
-      "collected_at": "2026-12-25T21:20:29.863621+00:00"
+      "collected_at": "2026-12-26T20:09:00.961818+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -149,20 +149,20 @@
         "docs_all": 916293,
         "docs_30d": 53837,
         "notes_all": 10682,
-        "words_all": 22669897408,
-        "words_30d": 89938232,
-        "days_since_join": 1830
+        "words_all": 22669897407,
+        "words_30d": 89938231,
+        "days_since_join": 1831
       },
       "editing": {
-        "edit_times_all": 1076805,
-        "edit_times_30d": 54141,
-        "edit_days_all": 1439,
-        "edit_days_30d": 28
+        "edit_times_all": 1076812,
+        "edit_times_30d": 54148,
+        "edit_days_all": 1440,
+        "edit_days_30d": 29
       },
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-12-25T21:20:39.647902+00:00"
+      "collected_at": "2026-12-26T20:09:10.918454+00:00"
     }
   }
 }
