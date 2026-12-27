@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-26T20:09:00.961805+00:00",
+  "collected_at": "2026-12-27T20:41:56.069783+00:00",
   "sources": {
     "github": {
       "source": "github",
@@ -7,11 +7,11 @@
         "login": "yehuoshun",
         "name": null,
         "public_repos": 74,
-        "private_repos": 12,
+        "private_repos": 15,
         "followers": 3
       },
       "repos": {
-        "total": 86,
+        "total": 89,
         "stars_total": 41,
         "top_starred": [
           {
@@ -67,29 +67,44 @@
         ],
         "recent_active": [
           {
-            "name": "duet-night-abyss-local-server",
-            "pushed_at": "2026-12-26",
+            "name": "magpie-source",
+            "pushed_at": "2026-12-27",
             "private": true
           },
           {
-            "name": "magpie-source",
-            "pushed_at": "2026-12-26",
+            "name": "duet-night-abyss-local-server",
+            "pushed_at": "2026-12-27",
+            "private": true
+          },
+          {
+            "name": "Cabbird-1.7.0",
+            "pushed_at": "2026-12-27",
+            "private": true
+          },
+          {
+            "name": "video-copy-pipeline",
+            "pushed_at": "2026-12-27",
+            "private": true
+          },
+          {
+            "name": "heybox-api",
+            "pushed_at": "2026-12-27",
+            "private": true
+          },
+          {
+            "name": "cn-reach-private",
+            "pushed_at": "2026-12-27",
             "private": true
           },
           {
             "name": "fork-radar",
-            "pushed_at": "2026-12-26",
+            "pushed_at": "2026-12-27",
             "private": false
           },
           {
             "name": "data-dashboard",
-            "pushed_at": "2026-12-25",
+            "pushed_at": "2026-12-26",
             "private": false
-          },
-          {
-            "name": "video-copy-pipeline",
-            "pushed_at": "2026-12-25",
-            "private": true
           },
           {
             "name": "dsh-prompt-nul-guard",
@@ -100,43 +115,28 @@
             "name": "Cabbird-1.6.1",
             "pushed_at": "2026-12-24",
             "private": true
-          },
-          {
-            "name": "watchtower",
-            "pushed_at": "2026-12-23",
-            "private": false
-          },
-          {
-            "name": "Endfield",
-            "pushed_at": "2026-12-23",
-            "private": true
-          },
-          {
-            "name": "yuque-ai-mcp",
-            "pushed_at": "2026-12-23",
-            "private": false
           }
         ]
       },
       "contributions": {
-        "d1": 99,
-        "d7": 350,
-        "d30": 1927,
-        "d365": 7995,
+        "d1": 109,
+        "d7": 412,
+        "d30": 1975,
+        "d365": 8085,
         "breakdown": {
-          "commits": 7874,
+          "commits": 7962,
           "issues": 20,
           "pulls": 15,
           "reviews": 0
         },
-        "year_through": "2026-12-26",
-        "total": 7995,
-        "total_through": "2026-12-26",
-        "total_added": 41
+        "year_through": "2026-12-27",
+        "total": 8085,
+        "total_through": "2026-12-27",
+        "total_added": 90
       },
       "open_pr": 4,
       "open_issue": 17,
-      "collected_at": "2026-12-26T20:09:00.961818+00:00"
+      "collected_at": "2026-12-27T20:41:56.069798+00:00"
     },
     "yuque": {
       "source": "yuque",
@@ -151,18 +151,18 @@
         "notes_all": 10682,
         "words_all": 22669897407,
         "words_30d": 89938231,
-        "days_since_join": 1831
+        "days_since_join": 1832
       },
       "editing": {
         "edit_times_all": 1076812,
-        "edit_times_30d": 54148,
+        "edit_times_30d": 54145,
         "edit_days_all": 1440,
-        "edit_days_30d": 29
+        "edit_days_30d": 28
       },
       "engagement": {
         "liked_all": 7360
       },
-      "collected_at": "2026-12-26T20:09:10.918454+00:00"
+      "collected_at": "2026-12-27T20:42:05.559132+00:00"
     }
   }
 }
