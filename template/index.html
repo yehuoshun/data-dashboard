@@ -151,6 +151,15 @@ function li(name, val, tag){
   return `<li><span class="name">${esc(name)}${tag?'<span class="tag">'+esc(tag)+'</span>':''}</span><span class="val">${val}</span></li>`;
 }
 
+function repositoryRows(repositories, value){
+  let privateIndex = 0;
+  return (repositories||[]).map(r => {
+    // 私有仓库只显示序号；原始名称不参与页面展示。
+    const name = r.private ? `私有仓库 ${++privateIndex}` : r.name;
+    return li(name, value(r), r.private ? '私有' : '');
+  }).join('') || '<li class="empty">无数据</li>';
+}
+
 /* ---------- 图表 ---------- */
 function chart(id, option){
   if(!window.echarts){ $(id).innerHTML = '<div class="empty">图表库未加载</div>'; return; }
@@ -177,8 +186,8 @@ if(gh && gh.error){
     {label:'待办', value:num((gh.open_pr||0)+(gh.open_issue||0)), sub:`PR ${num(gh.open_pr)} · Issue ${num(gh.open_issue)}`},
     {label:'总 Star', value:num(gh.repos.stars_total), sub:`关注者 ${num(gh.user.followers)}`},
   ];
-  const starRows = (gh.repos.top_starred||[]).map(r=>li(r.name,'★ '+num(r.stars), r.private?'私有':'')).join('') || '<li class="empty">无数据</li>';
-  const activeRows = (gh.repos.recent_active||[]).map(r=>li(r.name, esc(r.pushed_at||'-'), r.private?'私有':'')).join('') || '<li class="empty">无数据</li>';
+  const starRows = repositoryRows(gh.repos.top_starred, r => '★ '+num(r.stars));
+  const activeRows = repositoryRows(gh.repos.recent_active, r => esc(r.pushed_at||'-'));
   const panels = [
     panel('贡献趋势（近 1/7/30/365 天）','','chartCommits'),
     panel('Star 榜', starRows),
