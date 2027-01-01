@@ -27,6 +27,9 @@ class RepositoryPrivacyTest(unittest.TestCase):
                         ],
                         "recent_active": [
                             {"name": "mock-private-secret", "pushed_at": "2027-01-01", "private": True},
+                            {"name": "模-示例后缀", "pushed_at": "2027-01-01", "private": True},
+                            {"name": "自在飞花", "pushed_at": "2027-01-01", "private": True},
+                            {"name": "😀demo", "pushed_at": "2027-01-01", "private": True},
                         ],
                     },
                     "contributions": {},
@@ -60,8 +63,13 @@ process.stdout.write(elements.sources.innerHTML);
         ).stdout
         self.assertNotIn("mock-private-secret", visible_text)
         self.assertIn("mock-public-example", visible_text)
-        self.assertEqual(visible_text.count("私有仓库 1"), 2)
-        self.assertEqual(visible_text.count("私有仓库 2"), 0)
+        self.assertEqual(visible_text.count("mock-***"), 2)
+        self.assertIn("模-***", visible_text)
+        self.assertNotIn("示例后缀", visible_text)
+        self.assertIn("自***", visible_text)
+        self.assertNotIn("在飞花", visible_text)
+        self.assertIn("😀***", visible_text)
+        self.assertNotIn("demo", visible_text)
 
 
 if __name__ == "__main__":

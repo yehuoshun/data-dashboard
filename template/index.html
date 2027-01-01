@@ -151,11 +151,19 @@ function li(name, val, tag){
   return `<li><span class="name">${esc(name)}${tag?'<span class="tag">'+esc(tag)+'</span>':''}</span><span class="val">${val}</span></li>`;
 }
 
+function maskPrivateRepository(name){
+  const text = String(name||'');
+  // 保留识别前缀：magpie-sourse → magpie-***。
+  const separator = text.indexOf('-');
+  if(separator > 0) return text.slice(0, separator+1) + '***';
+  if(!text) return '***';
+  const length = /[0-9A-Za-z]/.test(text[0]) ? 3 : 1;
+  return Array.from(text).slice(0, length).join('') + '***';
+}
+
 function repositoryRows(repositories, value){
-  let privateIndex = 0;
   return (repositories||[]).map(r => {
-    // 私有仓库只显示序号；原始名称不参与页面展示。
-    const name = r.private ? `私有仓库 ${++privateIndex}` : r.name;
+    const name = r.private ? maskPrivateRepository(r.name) : r.name;
     return li(name, value(r), r.private ? '私有' : '');
   }).join('') || '<li class="empty">无数据</li>';
 }
